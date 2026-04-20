@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeedLight Daily</title>
+    
+    <!-- SEO & Meta Description -->
+    <meta name="description" content="SeedLight Daily provides daily biblical meditations, verses, and commentary to cultivate your heart and grow your faith.">
+    <meta name="keywords" content="bible, meditation, daily verse, christian, faith, gospel">
+    <meta name="author" content="SeedLight">
+
+    <!-- Open Graph / Social Media (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SeedLight Daily - Your daily biblical meditation">
+    <meta property="og:description" content="Start your day with a biblical verse, a theme, and a short commentary to cultivate your heart.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200">
+    <meta property="og:url" content="https://votre-futur-domaine.com/"> <!-- À remplacer par votre futur domaine -->
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SeedLight Daily">
+    <meta name="twitter:description" content="Daily biblical meditations to cultivate your heart and grow your faith.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200">
+
+    <!-- Favicon (Icône de l'onglet) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <style>
+        /* --- STYLE CSS --- */
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', 'Times New Roman', Times, serif, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        #daily-app {
+            max-width: 550px;
+            width: 90%;
+            margin: 20px;
+        }
+
+        /* New style for application name */
+        .app-title {
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #202124;
+            letter-spacing: -0.5px;
+        }
+
+        .app-title span {
+            color: #1a73e8;
+        }
+
+        #date-display {
+            text-align: center;
+            color: #5f6368;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .header-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            background-color: #e8eaed;
+        }
+
+        #verse-ref {
+            color: #1a73e8;
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+
+        #verse-text {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #5f6368;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+            quotes: "« " " »";
+        }
+
+        #verse-text::before { 
+            content: open-quote; 
+            font-size: 2rem; 
+            color: #1a73e8; 
+            vertical-align: -5px;
+            margin-right: 5px;
+        }
+        #verse-text::after { 
+            content: close-quote; 
+            font-size: 2rem; 
+            color: #1a73e8; 
+            vertical-align: -5px;
+            margin-left: 5px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 25px 0;
+        }
+
+        #meditation-content {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #202124;
+            margin-bottom: 25px;
+        }
+
+        .commentary-box {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #3c4043;
+            line-height: 1.6;
+        }
+
+        #share-btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 25px;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        #share-btn:hover {
+            background: #1557b0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #70757a;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="daily-app">
+        
+        <!-- App title -->
+        <h1 class="app-title">✦ Seed<span>Light</span> Daily</h1>
+        
+        <div id="date-display">Loading date...</div>
+        
+        <div class="card">
+            <img id="header-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Daily Meditation" class="header-image">
+            
+            <h2 id="verse-ref">Verse of the Day</h2>
+            <p id="verse-text">"Content will appear here."</p>
+            
+            <div class="divider"></div>
+            
+            <div id="meditation-content"></div>
+            
+            <div id="commentary-box" class="commentary-box"></div>
+
+            <button id="share-btn">Share this meditation</button>
+        </div>
+
+        <div class="footer">
+            &copy; <span id="year"></span> - SeedLight Daily
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        const dailyData = [
+            {
+                theme: "The Good Seed Sown by the Son of Man",
+                ref: "Matthew 13:37-38 (NIV)",
+                text: "He answered, ‘The one who sowed the good seed is the Son of Man. The field is the world, and the good seed stands for the people of the kingdom.’",
+                commentary: "Jesus Himself is the Sower of good seed. Every time the Word is proclaimed, He is actively planting something pure and eternal into human hearts. Unlike the enemy who sows weeds, Christ plants seed that produces sons and daughters of the Kingdom. This good seed carries divine DNA — holiness, love, and righteousness. Today, ask the Lord to make your heart receptive so that His good seed can take root and multiply. The harvest depends not on the quality of the Seed (which is perfect), but on the condition of the soil. Let the good seed of the Gospel transform you into a fruitful citizen of His Kingdom.",
+                img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
+            },
+            {
+                theme: "The Fourth Soil – A Noble and Good Heart",
+                ref: "Luke 8:15 (NIV)",
+                text: "But the seed on good soil stands for those with a noble and good heart, who hear the word, retain it, and by persevering produce a crop.",
+                commentary: "The fourth soil represents the ideal heart: honest, humble, and persevering. It hears the Word, holds it fast, and refuses to let trials or distractions choke it. Good soil is not naturally perfect — it has been cultivated through repentance, surrender, and time with God. When the seed falls here, it produces fruit — sometimes thirty, sixty, or a hundredfold. Examine your heart today: Is it soft and open? Are you retaining the Word or letting it slip away? Perseverance in the good soil leads to abundant spiritual harvest. Lord, cultivate my heart to be good soil for Your Word.",
+                img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600"
+            },
+            {
+                theme: "Born Again by Incorruptible Seed",
+                ref: "1 Peter 1:23 (NIV)",
+                text: "For you have been born again, not of perishable seed, but of imperishable, through the living and enduring word of God.",
+                commentary: "Unlike human seed that decays, God’s seed is incorruptible — it never spoils or loses power. This is how we are born again: not by flesh, but by the eternal Word. The same Word that spoke creation into being now implants divine, everlasting life inside us. This incorruptible seed guarantees that what God begins in you will endure. Even when your body ages or the world fades, this seed remains alive and active. Treasure the Bible as the imperishable seed of your new birth. Let it daily remind you that your life is rooted in something that cannot be destroyed.",
+                img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600"
+            },
+            {
+                theme: "The Seed Is the Word of God",
+                ref: "Luke 8:11 (NIV)",
+                text: "Now the parable is this: The seed is the word of God.",
+                commentary: "Jesus removes all mystery — the seed is not ideas, principles, or human wisdom. The seed is the living Word of God. When the Scriptures are sown into a heart, they carry creative power, just as God’s word brought light out of darkness. This seed contains everything needed for spiritual life: forgiveness, wisdom, strength, and transformation. Never treat the Bible as ordinary. It is potent, alive, and full of divine potential. Today, receive the Word not as information, but as the very seed of God planted to grow Christ-likeness in you.",
+                img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
+            },
+            {
+                theme: "The Living and Abiding Word",
+                ref: "1 Peter 1:23-25 (NIV)",
+                text: "…through the living and enduring word of God… The grass withers and the flowers fall, but the word of the Lord endures forever.",
+                commentary: "All human glory fades like grass, but the incorruptible seed — the Word of the Lord — endures forever. This living Word is your true source of life. It outlasts cultures, empires, and personal failures. When everything else withers, God’s Word continues to produce life and fruit. Anchor your daily meditation in this eternal reality. Let the abiding Word renew your mind and strengthen your spirit. In a world of constant change and decay, you have been given something imperishable that will never fail you.",
+                img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600"
+            },
+            {
+                theme: "Good Soil Produces Abundant Harvest",
+                ref: "Matthew 13:23 (NIV)",
+                text: "But the seed falling on good soil refers to someone who hears the word and understands it. This is the one who produces a crop, yielding a hundred, sixty or thirty times what was sown.",
+                commentary: "Understanding is more than intellectual knowledge — it is heartfelt reception that leads to obedience. The good soil hears, comprehends, and acts on the Word. The result is multiplication: thirty, sixty, or even a hundredfold. God expects fruitfulness from every life that receives His good seed. This harvest glorifies Him and blesses others. Ask yourself: What fruit is my life producing right now? Pray for deeper understanding and the courage to obey so that the good seed in you can yield a mighty spiritual harvest.",
+                img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600"
+            },
+            {
+                theme: "The Source of Eternal Life",
+                ref: "John 6:63 (NIV)",
+                text: "The Spirit gives life; the flesh counts for nothing. The words I have spoken to you — they are full of the Spirit and life.",
+                commentary: "Jesus declared that His words are spirit and life. The good seed is not dry doctrine but a living source that imparts eternal life. Every time you meditate on Scripture, you are drinking from the fountain of life itself. This seed nourishes, revives, and sustains your spirit when you feel dry or weary. Let the Word be your daily source of strength and vitality. As you hide it in your heart, it becomes a wellspring that flows into every area of your life — bringing healing, direction, and joy.",
+                img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
+            },
+            {
+                theme: "Cultivating Good Soil in Your Heart",
+                ref: "Hosea 10:12 (NIV)",
+                text: "Sow righteousness for yourselves, reap the fruit of unfailing love, and break up your unplowed ground; for it is time to seek the Lord.",
+                commentary: "Good soil does not happen by accident — it requires cultivation. We must break up hardened ground through repentance, remove stones of bitterness, and pull out thorns of worry and greed. Sowing righteousness means daily choosing obedience and seeking the Lord with all our heart. When we prepare the soil this way, the good seed of God’s Word grows freely and produces the fruit of unfailing love. Today is a good day to till the soil of your heart. Ask the Holy Spirit to show you any areas that need breaking up so the incorruptible seed can thrive.",
+                img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600"
+            },
+            {
+                theme: "The Power of the Imperishable Seed",
+                ref: "1 John 3:9 (NIV)",
+                text: "No one who is born of God will continue to sin, because God’s seed remains in them; they cannot go on sinning, because they have been born of God.",
+                commentary: "God’s incorruptible seed carries transforming power. Once planted in a believer, it fights against sin and produces a new nature. This seed is alive and active, constantly working to conform us to the image of Christ. It gives us both the desire and the ability to live holy lives. If you struggle with habitual sin, remember that the divine seed within you is stronger than the flesh. Nurture that seed through prayer and the Word, and watch it gradually overcome every weed the enemy tries to plant.",
+                img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600"
+            },
+            {
+                theme: "From Seed to Fruitful Tree",
+                ref: "Psalm 1:2-3 (NIV)",
+                text: "But whose delight is in the law of the Lord, and who meditates on his law day and night. That person is like a tree planted by streams of water, which yields its fruit in season and whose leaf does not wither — whatever they do prospers.",
+                commentary: "Delighting in and meditating daily on God’s Word is the secret to becoming good soil. The person who does this becomes like a well-watered tree — stable, fruitful, and evergreen. The incorruptible seed grows deep roots that draw life from God’s presence. In every season, this tree bears fruit that blesses others and glorifies the Father. Make meditation on Scripture your daily delight. As the good seed takes deep root in the fourth soil of your heart, you will prosper in everything God has called you to do.",
+                img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
+            }
+        ];
+
+        function loadDailyContent() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date-display').innerText = now.toLocaleDateString('en-US', options);
+
+            const dayNumber = Math.floor(now.getTime() / (1000 * 60 * 60 * 24));
+            const index = Math.abs(dayNumber) % dailyData.length;
+            const content = dailyData[index];
+
+            document.getElementById('verse-ref').innerText = content.ref;
+            document.getElementById('verse-text').innerText = content.text;
+            
+            // Display commentary in the main text area, and theme in the highlighted box
+            document.getElementById('meditation-content').innerText = content.commentary;
+            document.getElementById('commentary-box').innerHTML = `<strong>Theme:</strong> ${content.theme}`;
+            document.getElementById('header-img').src = content.img;
+            
+            // Store theme for sharing
+            document.getElementById('daily-app').dataset.theme = content.theme;
+        }
+
+        document.getElementById('share-btn').addEventListener('click', () => {
+            const ref = document.getElementById('verse-ref').innerText;
+            const text = document.getElementById('verse-text').innerText;
+            const commentary = document.getElementById('meditation-content').innerText;
+            const theme = document.getElementById('daily-app').dataset.theme;
+            
+            const textToShare = `✦ SeedLight Daily\n\n📱 Daily Meditation:\n\n${ref}\n${text}\n\n💡 Theme: ${theme}\n\n${commentary}`;
+            
+            if (navigator.share) {
+                navigator.share({ text: textToShare }).catch(err => console.log('Share canceled.', err));
+            } else {
+                navigator.clipboard.writeText(textToShare).then(() => {
+                    const btn = document.getElementById('share-btn');
+                    btn.innerText = "✅ Copied to clipboard!";
+                    setTimeout(() => { btn.innerText = "Share this meditation"; }, 2500);
+                });
+            }
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        loadDailyContent();
+    </script>
+</body>
+</html>
